@@ -1,0 +1,20 @@
+name: Release
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version, such as v1.0
+        required: true
+        default: v1.0
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: zip -qr mijn-jaar-op-de-kaart.zip mijn-jaar-op-de-kaart
+      - run: gh release create "$VERSION" mijn-jaar-op-de-kaart.zip --title "Mijn jaar op de kaart $VERSION" --notes "Download mijn-jaar-op-de-kaart.zip en pak het niet uit. De uitleg staat op de voorpagina."
+        env:
+          VERSION: ${{ inputs.version }}
+          GH_TOKEN: ${{ github.token }}
